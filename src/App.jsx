@@ -4,7 +4,10 @@ import Footer from './components/Footer';
 import WelcomePage from './components/WelcomePage';
 import Questionnaire from './components/Questionnaire';
 import ResultPage from './components/ResultPage';
+import LegalPage from './components/LegalPage';
+import { impressum, datenschutz } from './data/legal';
 import './App.css';
+import './legal-pages.css';
 
 const STORAGE_KEY = 'mobbit-progress';
 
@@ -13,6 +16,8 @@ function App() {
   const [answers, setAnswers] = useState({});
   const [animating, setAnimating] = useState(false);
   const [animClass, setAnimClass] = useState('page-enter');
+  // Von welcher Seite aus Impressum/Datenschutz geöffnet wurde — dorthin führt „Zurück".
+  const [returnPage, setReturnPage] = useState('welcome');
 
   // Restore saved progress on mount
   useEffect(() => {
@@ -73,6 +78,16 @@ function App() {
     navigateTo('welcome', {});
   };
 
+  // Impressum und Datenschutz sind von jeder Seite aus erreichbar. Der
+  // Fragebogen-Zwischenstand liegt im sessionStorage und wird beim Zurückkommen
+  // wiederhergestellt, der Umweg kostet also keine Antworten.
+  const openLegal = (target) => {
+    if (page !== 'impressum' && page !== 'datenschutz') setReturnPage(page);
+    navigateTo(target);
+  };
+
+  const closeLegal = () => navigateTo(returnPage);
+
   // Save progress callback for questionnaire
   const handleProgressChange = (currentAnswers, currentQPage) => {
     try {
@@ -97,8 +112,10 @@ function App() {
           />
         )}
         {page === 'result' && <ResultPage answers={answers} onRestart={handleRestart} />}
+        {page === 'impressum' && <LegalPage doc={impressum} onBack={closeLegal} />}
+        {page === 'datenschutz' && <LegalPage doc={datenschutz} onBack={closeLegal} />}
       </main>
-      <Footer />
+      <Footer onNavigate={openLegal} />
     </div>
   );
 }
