@@ -18,6 +18,12 @@ export default function Questionnaire({ onFinish, savedAnswers, onProgressChange
         if (data.questionPage !== undefined) {
           setCurrentPage(data.questionPage);
         }
+        // Auch die Antworten zurückholen. Nötig, seit man den Fragebogen für
+        // Impressum und Datenschutz verlassen kann: die Komponente wird dabei
+        // ausgehängt, der Zwischenstand liegt aber nur hier.
+        if (data.answers && Object.keys(data.answers).length > 0) {
+          setAnswers(data.answers);
+        }
       }
     } catch (e) { /* */ }
   }, []);
