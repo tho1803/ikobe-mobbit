@@ -2,15 +2,15 @@
 #
 # Holt die beiden Open-Sans-Dateien nach public/fonts/.
 #
-# Warum es dieses Skript gibt: Die Schriften werden bewusst selbst ausgeliefert
-# und nicht von fonts.googleapis.com geladen (siehe src/index.css). Die beiden
-# woff2-Dateien gehören deshalb eigentlich ins Repo. Solange sie dort fehlen,
-# holt dieses Skript sie beim Bauen.
+# Die Schriften liegen im Repo und werden selbst ausgeliefert, nicht von
+# fonts.googleapis.com geladen (siehe src/index.css). Dieses Skript braucht man
+# nur, um sie aufzufrischen oder nach einem Verlust wiederherzustellen — vorher
+# die beiden Dateien in public/fonts/ löschen.
 #
-# Wichtig: Das läuft auf dem Bau-Rechner, nicht im Browser der Besucherin. Beim
-# Aufruf der fertigen Anwendung geht keine Anfrage an Google.
+# Es läuft auf dem Entwicklungsrechner, nicht im Browser der Besucherin. Beim
+# Aufruf der Anwendung geht keine Anfrage an Google.
 #
-# Sind die Dateien schon da, passiert nichts.
+# Sind die Dateien da, passiert nichts.
 
 set -euo pipefail
 
