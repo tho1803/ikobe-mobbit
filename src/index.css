@@ -3,7 +3,7 @@
 
    Bewusst NICHT über fonts.googleapis.com eingebunden: Beim Laden von Googles
    Servern wird die IP-Adresse der Besucherin ohne Einwilligung in die USA
-   uebertragen. Das LG Muenchen I hat darin einen Verstoss gegen die DSGVO
+   übertragen. Das LG München I hat darin einen Verstoß gegen die DSGVO
    gesehen (Urteil vom 20.01.2022, Az. 3 O 17493/20). Die Schriftdateien liegen
    deshalb unter public/fonts/ und werden vom eigenen Server geliefert.
 

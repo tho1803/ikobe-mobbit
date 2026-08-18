@@ -7,6 +7,7 @@ import ResultPage from './components/ResultPage';
 import LegalPage from './components/LegalPage';
 import { impressum, datenschutz } from './data/legal';
 import './App.css';
+import './legal-pages.css';
 
 const STORAGE_KEY = 'mobbit-progress';
 
